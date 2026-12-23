@@ -1,0 +1,27 @@
+// PINS Mobile S60 application project. UNVERIFIED (from memory); not opened in Carbide.c++ or built.
+TARGET          PinsMobile.exe
+TARGETTYPE      exe
+UID             0x100039CE 0xE0A1B2C3
+EPOCSTACKSIZE   0x5000
+EPOCHEAPSIZE    0x20000 0x800000
+
+CAPABILITY      NetworkServices
+
+SOURCEPATH      ..\src
+SOURCE          PinsApp.cpp
+SOURCE          ApiClient.cpp
+SOURCE          Json.cpp
+SOURCE          Rules.cpp
+
+SOURCEPATH      .
+START RESOURCE  PinsMobile.rss
+HEADER
+TARGETPATH      resource\apps
+END
+
+USERINCLUDE     ..\inc
+SYSTEMINCLUDE   \epoc32\include
+SYSTEMINCLUDE   \epoc32\include\http
+
+LIBRARY         euser.lib apparc.lib cone.lib eikcore.lib eikcoctl.lib eikctl.lib eikdlg.lib avkon.lib
+LIBRARY         bafl.lib estlib.lib charconv.lib http.lib inetprotutil.lib ecom.lib

@@ -1,0 +1,22 @@
+// Command ids shared by the resource file and the C++ code (included by both).
+enum TPinsCommands
+    {
+    EPinsCmdLogin = 0x6001,
+    EPinsCmdLogout,
+    EPinsCmdServer,
+    EPinsCmdFindCustomer,
+    EPinsCmdNewCustomer,
+    EPinsCmdNewProperty,
+    EPinsCmdFindPolicy,
+    EPinsCmdQuote,
+    EPinsCmdBind,
+    EPinsCmdActivate,
+    EPinsCmdFindClaim,
+    EPinsCmdFnol,
+    EPinsCmdReserve,
+    EPinsCmdPay,
+    EPinsCmdSettle,
+    EPinsCmdDeny,
+    EPinsCmdCloseClaim,
+    EPinsCmdFraud
+    };

@@ -1,0 +1,36 @@
+# Local databases and config with real settings
+*.db
+*.db-journal
+data/
+config/pins.ini
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated
+build/
+dist/
+*.zip
+*.log
+
+# JavaFX 1.x / NetBeans / Ant build output
+nbproject/private/
+*.class
+*.jar
+
+# Symbian / Carbide.c++ build output and signing material
+*.sis
+*.sisx
+*.key
+*.cer
+*.pem
+BWINS/
+EABI/
+epoc32/
+.settings/
+.project
+.cproject
+.metadata/

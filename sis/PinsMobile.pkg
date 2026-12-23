@@ -1,0 +1,11 @@
+; PINS Mobile package (makesis). UNVERIFIED from memory; never built. Self-signed install needs the NetworkServices capability only.
+&EN
+#{"PINS Mobile"}, (0xE0A1B2C3), 1, 0, 0, TYPE=SA
+
+%{"Method as Code (training)"}
+:"Method as Code (training)"
+
+[0x101F7961], 0, 0, 0, {"S60ProductID"}
+
+"\epoc32\release\gcce\urel\PinsMobile.exe" - "!:\sys\bin\PinsMobile.exe"
+"\epoc32\data\z\resource\apps\PinsMobile.rsc" - "!:\resource\apps\PinsMobile.rsc"

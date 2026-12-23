@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PINS Symbian S60 - Project summary</title><style>body{font-family:Arial,sans-serif;margin:0;background:#ececec;color:#222}header{background:#c0392b;color:#fff;padding:18px 28px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0}main{max-width:1000px;margin:20px auto;padding:0 12px}section{background:#fff;border:1px solid #ddd;border-radius:4px;padding:14px 20px;margin-bottom:16px}h2{margin:0 0 8px;font-size:18px}.cards{display:flex;flex-wrap:wrap;gap:10px}.card{background:#f4f4f4;border:1px solid #ccc;padding:10px 16px;min-width:130px}.card b{display:block;font-size:22px}table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border:1px solid #ddd;padding:5px 9px;text-align:left}th{background:#eee}.note{color:#555;font-size:13px}</style></head><body>
+<header><h1>PINS - Property Insurance, Symbian S60 edition</h1><p>Synthetic training system for Method-as-Code modernization. Era 2006-2009 (S60 3rd Ed 2006; requested table row says 2000-2010). Target: Native (SwiftUI / Jetpack Compose) or Flutter / React Native.</p></header>
+<main>
+<section><h2>At a glance</h2>
+<div class="cards"><div class="card"><b>4068</b>code lines, app + tests</div><div class="card"><b>1621</b>client code lines</div><div class="card"><b>20</b>backend operations used</div>
+<div class="card"><b>78</b>Python tests (OK)</div><div class="card"><b>16 / 16</b>mutations caught</div><div class="card"><b>Not run</b>client compile / UI</div></div>
+<p class="note">Sizes from <code>scripts/count-loc.ps1</code>, run 2026-12-21 after the last source edit; results from <a href="STATUS.md">STATUS.md</a>. <b>The client has not been compiled or run.</b></p></section>
+<section><h2>Technology stack</h2><table><tr><th>Layer</th><th>Technology</th><th>Notes</th></tr>
+<tr><td>Client</td><td>Symbian C++ (.cpp/.h, .mmp, .rss)</td><td><b>Not compiled</b>; toolchain: S60 3rd Edition FP1 SDK + Carbide.c++ (Eclipse) + GCCE/RVCT + makesis</td></tr>
+<tr><td>Service</td><td>PINS Python backend (unchanged), SQLite</td><td>Loopback HTTP :8085; 69 operations, 20 used</td></tr>
+<tr><td>QA</td><td>Python 3.14.11</td><td>contract-check.py, 78 backend tests</td></tr></table></section>
+<section><h2>Source size and largest files</h2><table><tr><th>File</th><th>Group</th><th>Physical</th><th>Code</th></tr><tr><td>src/PinsApp.cpp</td><td>client</td><td>441</td><td>410</td></tr><tr><td>src/ApiClient.cpp</td><td>client</td><td>433</td><td>391</td></tr><tr><td>src/Rules.cpp</td><td>client</td><td>329</td><td>300</td></tr><tr><td>src/Json.cpp</td><td>client</td><td>319</td><td>295</td></tr><tr><td>tests/sym/SelfTest.cpp</td><td>client self-test</td><td>99</td><td>89</td></tr><tr><td>inc/ApiClient.h</td><td>client</td><td>75</td><td>61</td></tr><tr><td>inc/PinsApp.h</td><td>client</td><td>65</td><td>56</td></tr><tr><td>inc/Rules.h</td><td>client</td><td>64</td><td>47</td></tr><tr><td>inc/Json.h</td><td>client</td><td>47</td><td>40</td></tr><tr><td>inc/PinsApp.hrh</td><td>client</td><td>22</td><td>21</td></tr></table>
+<p class="note">Client code lines 1621; shared backend 1701; tests 746; QA tooling 737; SQL 99 (design/markup shown separately). Nothing padded; below the ~10,000 default by agreement.</p></section>
+<section><h2>Architecture</h2><p><code>AVKON menu (PinsApp) -> CApiClient (RHTTPSession + CActiveSchedulerWait) -> POST /api/group/method -> Python backend -> SQLite</code></p><p>Details: <a href="modernization/CURRENT_STATE_ARCHITECTURE.md">architecture</a>.</p></section>
+<section><h2>Implemented surface and limitations</h2><p>Written in source: sign-in with role gating, customers, properties, quote with estimate, bind/activate, FNOL, claim reserve/pay/settle/deny/close/fraud. Not implemented: offline mode, reports, billing, administration. Limitations: never compiled; unverified SDK APIs; demo-grade backend security. See <a href="modernization/KNOWN_LIMITATIONS.md">KNOWN_LIMITATIONS.md</a>.</p></section>
+<section><h2>Verification status</h2><table><tr><th>Check</th><th>State</th><th>Detail</th></tr>
+<tr><td>Contract check vs live backend</td><td><b>Verified by execution</b></td><td>PASS, 20 operations, 20 permission probes</td></tr>
+<tr><td>Mutation check</td><td><b>Verified by execution</b></td><td>16 of 16 caught</td></tr>
+<tr><td>Backend Python tests</td><td><b>Verified by execution</b></td><td>78 tests OK</td></tr>
+<tr><td>Client source text rules</td><td>Statically checked</td><td>Not a compiler</td></tr>
+<tr><td>Client compile, self-test, UI, emulator/device</td><td><b>Not run</b></td><td>no S60 SDK, Carbide.c++ or compiler for the Symbian ABI is installed</td></tr></table>
+<p>Related: <a href="../README.md">README</a>, <a href="STATUS.md">STATUS</a>, <a href="BRING-UP.md">BRING-UP</a>, <a href="token-usage-and-time.html">token usage and time</a>.</p></section>
+</main></body></html>

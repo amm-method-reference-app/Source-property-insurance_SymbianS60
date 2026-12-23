@@ -1,0 +1,16 @@
+// Console self-test for the rules and JSON code only (no UI, no network). UNVERIFIED; not built.
+TARGET          PinsSelfTest.exe
+TARGETTYPE      exe
+UID             0 0xE0A1B2C4
+CAPABILITY      None
+
+SOURCEPATH      ..\tests\sym
+SOURCE          SelfTest.cpp
+SOURCEPATH      ..\src
+SOURCE          Rules.cpp
+SOURCE          Json.cpp
+
+USERINCLUDE     ..\inc
+SYSTEMINCLUDE   \epoc32\include
+
+LIBRARY         euser.lib charconv.lib estlib.lib

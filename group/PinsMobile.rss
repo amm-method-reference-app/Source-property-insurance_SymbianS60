@@ -1,0 +1,88 @@
+// PINS Mobile resource file (AVKON). UNVERIFIED: resource struct names written from memory; not compiled with rcomp.
+NAME PINS
+
+#include <eikon.rh>
+#include <avkon.rh>
+#include <avkon.rsg>
+#include <appinfo.rh>
+#include "..\inc\PinsApp.hrh"
+
+RESOURCE RSS_SIGNATURE { }
+RESOURCE TBUF { buf = "PINS"; }
+
+RESOURCE EIK_APP_INFO
+    {
+    menubar = r_pins_menubar;
+    cba = R_AVKON_SOFTKEYS_OPTIONS_EXIT;
+    }
+
+RESOURCE MENU_BAR r_pins_menubar
+    {
+    titles =
+        {
+        MENU_TITLE { menu_pane = r_pins_menu; }
+        };
+    }
+
+RESOURCE MENU_PANE r_pins_menu
+    {
+    items =
+        {
+        MENU_ITEM { command = EPinsCmdLogin; txt = "Sign in"; },
+        MENU_ITEM { command = EPinsCmdLogout; txt = "Sign out"; },
+        MENU_ITEM { command = EPinsCmdFindCustomer; txt = "Find customer"; },
+        MENU_ITEM { command = EPinsCmdNewCustomer; txt = "New customer"; },
+        MENU_ITEM { command = EPinsCmdNewProperty; txt = "Add property"; },
+        MENU_ITEM { command = EPinsCmdFindPolicy; txt = "Find policy"; },
+        MENU_ITEM { command = EPinsCmdQuote; txt = "Quote"; },
+        MENU_ITEM { command = EPinsCmdBind; txt = "Bind policy"; },
+        MENU_ITEM { command = EPinsCmdActivate; txt = "Activate policy"; },
+        MENU_ITEM { command = EPinsCmdFindClaim; txt = "Claims"; },
+        MENU_ITEM { command = EPinsCmdFnol; txt = "Lodge claim (FNOL)"; },
+        MENU_ITEM { command = EPinsCmdReserve; txt = "Set reserve"; },
+        MENU_ITEM { command = EPinsCmdPay; txt = "Pay claim"; },
+        MENU_ITEM { command = EPinsCmdSettle; txt = "Settle"; },
+        MENU_ITEM { command = EPinsCmdDeny; txt = "Deny"; },
+        MENU_ITEM { command = EPinsCmdCloseClaim; txt = "Close claim"; },
+        MENU_ITEM { command = EPinsCmdFraud; txt = "Flag fraud"; },
+        MENU_ITEM { command = EAknSoftkeyExit; txt = "Exit"; }
+        };
+    }
+
+RESOURCE DIALOG R_PINS_TEXT_QUERY
+    {
+    flags = EGeneralQueryFlags;
+    buttons = R_AVKON_SOFTKEYS_OK_CANCEL;
+    items =
+        {
+        DLG_LINE
+            {
+            type = EAknCtQuery;
+            id = EGeneralQuery;
+            control = AVKON_DATA_QUERY
+                {
+                layout = EDataLayout;
+                label = "Value";
+                control = EDWIN { flags = EEikEdwinNoHorizScrolling; maxlength = 120; width = 10; };
+                };
+            }
+        };
+    }
+
+RESOURCE AVKON_LIST_QUERY R_PINS_LIST_QUERY
+    {
+    flags = EGeneralQueryFlags;
+    softkeys = R_AVKON_SOFTKEYS_OK_CANCEL;
+    items =
+        {
+        AVKON_LIST_QUERY_DLG_LINE
+            {
+            control = AVKON_LIST_QUERY_CONTROL
+                {
+                listtype = EAknCtSinglePopupMenuListBox;
+                listbox = AVKON_LIST_QUERY_LIST { };
+                heading = "Choose";
+                };
+            }
+        };
+    }

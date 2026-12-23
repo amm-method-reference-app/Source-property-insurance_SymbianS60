@@ -1,0 +1,9 @@
+// Symbian build information (S60 3rd Edition FP1 SDK, Carbide.c++ / bldmake). UNVERIFIED: written from memory, never opened in a SDK.
+PRJ_PLATFORMS
+DEFAULT
+
+PRJ_MMPFILES
+PinsMobile.mmp
+
+PRJ_TESTMMPFILES
+PinsSelfTest.mmp
